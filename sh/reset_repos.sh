@@ -49,9 +49,9 @@ while IFS= read -r FORK_URL; do
 
   echo "Committing workflow changes to $FORK_URL"
 
-  if [ ! -d ./.github/workflows ]; then
-    mkdir -p ./.github/workflows
-  fi
+  # Completely clear the github workflows (and any other github stuff) from upstream
+  rm -rf ./.github/
+  mkdir -p ./.github/workflows
 
   cp -r "$WORKFLOW_DIR/." ./.github/workflows/
   git add .
